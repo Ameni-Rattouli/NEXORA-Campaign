@@ -50,16 +50,10 @@ Ce projet est réalisé dans un cadre académique. PRISMA est un concept de camp
 🌐 **Site web :**  
 ## 📱 Scan the QR Code
 
-Discover the PRISMA awareness campaign by scanning the QR Code below.
-
 <p align="center">
-  <img src="qr-prisma.png" alt="PRISMA QR Code" width="220">
-</p>
-
-<p align="center">
-  <a href="https://ameni-rattouli.github.io/PRISMA-Campaign/">
-    Visit the PRISMA Website
-  </a>
+  <img src="./https_ameni-rattouli_github_io_PRISMA-Campain.png"
+       alt="PRISMA QR Code"
+       width="220">
 </p>
 
 ### PRISMA
