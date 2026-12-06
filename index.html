@@ -4,159 +4,631 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXORA : campagne de sensibilisation pour une utilisation responsable et autonome de l'intelligence artificielle.">
 <title>NEXORA | Think First. Prompt Second.</title>
 
 <style>
 :root {
+  --navy: #142746;
+  --blue: #176b85;
+  --orange: #f07824;
   --yellow: #f5c542;
-  --dark: #172033;
-  --light: #fffdf5;
-  --grey: #667085;
+  --light: #f5f8fb;
+  --white: #ffffff;
+  --text: #24344d;
+  --muted: #68778b;
+  --shadow: 0 12px 35px rgba(20,39,70,.09);
 }
-* { box-sizing: border-box; scroll-behavior: smooth; }
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  color: var(--dark);
-  background: var(--light);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--white);
 }
+
+a { text-decoration: none; }
+
 header {
+  height: 82px;
+  padding: 0 7%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 20px 8%;
-  background: white;
+  justify-content: space-between;
+  background: rgba(255,255,255,.96);
   position: sticky;
   top: 0;
-  z-index: 10;
-  box-shadow: 0 2px 12px #0000000c;
+  z-index: 100;
+  box-shadow: 0 3px 20px rgba(20,39,70,.07);
 }
-.logo { font-size: 25px; font-weight: 900; }
-.logo span { color: #d59e00; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--navy);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.brand img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.brand span { color: var(--orange); }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
 nav a {
-  margin-left: 20px;
-  text-decoration: none;
-  color: var(--dark);
-  font-weight: bold;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  transition: .25s;
 }
-nav a:hover { color: #d59e00; }
+
+nav a:hover,
+nav a.active { color: var(--orange); }
+
+.menu-button {
+  display: none;
+  background: var(--navy);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
 .hero {
-  padding: 90px 8%;
-  background: linear-gradient(120deg,#fff8d9,#fffdf5);
+  min-height: 590px;
+  padding: 85px 9%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 35px;
-  flex-wrap: wrap;
+  gap: 50px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 25%, #d8edf2 0, transparent 27%),
+    linear-gradient(120deg, #f3f8fb, #fff9ec);
 }
-.hero-content { max-width: 600px; }
-.tag {
-  background: #fff0b5;
-  padding: 9px 15px;
-  border-radius: 30px;
-  font-weight: bold;
+
+.hero-content {
+  max-width: 620px;
+  animation: slideIn .8s ease both;
 }
-h1 { font-size: clamp(38px,6vw,65px); line-height: 1.08; }
-h1 span { color: #d59e00; }
-.hero p { font-size: 19px; line-height: 1.7; color: var(--grey); }
-.button {
+
+.eyebrow {
   display: inline-block;
-  background: var(--yellow);
-  color: var(--dark);
-  padding: 15px 24px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: bold;
+  padding: 10px 17px;
+  border-radius: 30px;
+  background: #e3f1f5;
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+
+.hero h1 {
+  color: var(--navy);
+  font-size: clamp(43px, 6vw, 72px);
+  line-height: 1.05;
+  margin: 25px 0;
+}
+
+.hero h1 span { color: var(--orange); }
+
+.hero p {
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.8;
+  max-width: 570px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-block;
   border: none;
+  border-radius: 12px;
+  padding: 15px 23px;
+  background: var(--orange);
+  color: white;
+  font-weight: 800;
+  font-size: 15px;
   cursor: pointer;
-  font-size: 16px;
+  transition: .25s;
 }
-.button:hover { transform: translateY(-3px); }
-.hero-art {
-  font-size: 120px;
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px #f0782440;
+}
+
+.btn-secondary {
   background: white;
-  border-radius: 35px;
-  padding: 35px;
-  box-shadow: 0 15px 40px #00000010;
+  color: var(--navy);
+  border: 1px solid #dce4ed;
 }
-section { padding: 70px 8%; }
-.section-title { text-align: center; margin-bottom: 40px; }
-.section-title h2 { font-size: 35px; }
-.section-title p { color: var(--grey); }
+
+.hero-visual {
+  position: relative;
+  width: 360px;
+  height: 360px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 45px;
+  background: white;
+  box-shadow: var(--shadow);
+  animation: float 4s ease-in-out infinite;
+}
+
+.hero-visual .big-icon {
+  font-size: 125px;
+}
+
+.floating {
+  position: absolute;
+  background: white;
+  padding: 14px 18px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  font-weight: 800;
+}
+
+.float-one { top: 25px; right: -30px; }
+.float-two { bottom: 25px; left: -30px; }
+
+section {
+  padding: 85px 9%;
+  scroll-margin-top: 80px;
+}
+
+.section-heading {
+  max-width: 720px;
+  text-align: center;
+  margin: 0 auto 45px;
+}
+
+.section-heading .mini {
+  color: var(--orange);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  font-size: clamp(29px, 4vw, 42px);
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+.about {
+  background: white;
+}
+
+.about-intro {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  line-height: 1.9;
+  font-size: 18px;
+  color: var(--muted);
+}
+
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 40px;
 }
+
 .card {
-  background: white;
-  border: 1px solid #eee;
-  border-radius: 20px;
-  padding: 25px;
-  box-shadow: 0 8px 25px #00000008;
-}
-.card .emoji { font-size: 38px; }
-.card h3 { margin-bottom: 10px; }
-.card p { color: var(--grey); line-height: 1.6; }
-.yellow-section { background: #fff5cc; }
-.quiz-box, .pledge-box {
-  max-width: 750px;
-  margin: auto;
   padding: 30px;
-  border-radius: 22px;
+  background: var(--white);
+  border: 1px solid #e9eef3;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: #eaf4f7;
+  font-size: 29px;
+}
+
+.card h3 {
+  color: var(--navy);
+  font-size: 20px;
+  margin: 20px 0 10px;
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.method {
+  background: var(--light);
+}
+
+.method-line {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.method-item {
+  padding: 23px;
+  border-radius: 16px;
   background: white;
-  box-shadow: 0 10px 35px #0000000d;
+  border: 1px solid #e9eef3;
 }
-.question { margin: 25px 0; }
-.question p { font-weight: bold; }
-.question label {
-  display: block;
-  padding: 12px;
-  margin: 8px 0;
-  background: #f7f7f7;
-  border-radius: 10px;
-  cursor: pointer;
+
+.method-item strong {
+  color: var(--orange);
+  font-size: 14px;
 }
-.question label:hover { background: #fff0b5; }
-input[type="radio"] { margin-right: 10px; }
-#quiz-result, #pledge-result {
-  margin-top: 20px;
-  padding: 15px;
-  border-radius: 12px;
-  background: #fff5cc;
-  display: none;
+
+.method-item h3 {
+  color: var(--navy);
+  margin: 10px 0;
+}
+
+.method-item p {
+  color: var(--muted);
   line-height: 1.6;
 }
-.tip {
-  background: var(--dark);
-  color: white;
-  text-align: center;
-  border-radius: 25px;
-  padding: 40px 25px;
+
+.quiz-section {
+  background: linear-gradient(130deg, #eaf4f7, #fff8e9);
 }
-.tip h2 { color: var(--yellow); font-size: 34px; }
-.tip p { line-height: 1.7; font-size: 18px; }
-form input, form select {
+
+.quiz-box {
+  max-width: 820px;
+  margin: auto;
+  padding: 38px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: var(--shadow);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.progress-track {
+  height: 9px;
+  border-radius: 20px;
+  background: #edf0f4;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--orange);
+  transition: .3s;
+}
+
+.question {
+  margin: 30px 0;
+}
+
+.question h3 {
+  color: var(--navy);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.option {
+  display: block;
+  padding: 15px 17px;
+  border: 1px solid #e6ebf0;
+  border-radius: 12px;
+  margin: 11px 0;
+  cursor: pointer;
+  transition: .2s;
+  line-height: 1.5;
+}
+
+.option:hover {
+  border-color: var(--orange);
+  background: #fffaf0;
+}
+
+.option:has(input:checked) {
+  border-color: var(--orange);
+  background: #fff5e9;
+}
+
+.option input {
+  margin-right: 12px;
+  accent-color: var(--orange);
+}
+
+.quiz-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+#quiz-result {
+  display: none;
+  max-width: 850px;
+  margin: 35px auto 0;
+  padding: 35px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  animation: slideIn .5s ease both;
+}
+
+.result-label {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #eaf4f7;
+  color: var(--blue);
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+#quiz-result h3 {
+  color: var(--navy);
+  font-size: 28px;
+}
+
+#quiz-result p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.recommendation {
+  margin-top: 22px;
+  padding: 22px;
+  border-left: 5px solid var(--orange);
+  background: #fff8e9;
+  border-radius: 12px;
+}
+
+.recommendation h4 {
+  color: var(--navy);
+  margin: 0 0 12px;
+}
+
+.recommendation ul {
+  padding-left: 20px;
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.advice-section {
+  display: none;
+  background: white;
+}
+
+.advice-list {
+  max-width: 850px;
+  margin: auto;
+  display: grid;
+  gap: 16px;
+}
+
+.advice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 22px;
+  border: 1px solid #e9eef3;
+  border-radius: 17px;
+}
+
+.advice-row .number {
+  min-width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #fff1d2;
+  color: #9c6900;
+  font-weight: 900;
+}
+
+.advice-row h3 {
+  color: var(--navy);
+  margin: 0 0 7px;
+}
+
+.advice-row p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.challenge {
+  margin: 55px auto 0;
+  max-width: 850px;
+  padding: 38px;
+  border-radius: 25px;
+  text-align: center;
+  background: var(--navy);
+  color: white;
+}
+
+.challenge h2 {
+  color: var(--yellow);
+  font-size: 30px;
+}
+
+.challenge p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.engagement-section {
+  display: none;
+  background: #f4f7fa;
+}
+
+.engagement-box {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  border-radius: 24px;
+  padding: 35px;
+  box-shadow: var(--shadow);
+}
+
+.engagement-box label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.engagement-box input,
+.engagement-box select {
   width: 100%;
   padding: 14px;
-  border: 1px solid #ddd;
+  border: 1px solid #dce3eb;
   border-radius: 10px;
-  margin: 10px 0 18px;
-  font-size: 16px;
+  font: inherit;
 }
-form label { font-weight: bold; }
+
+.check-label {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.5;
+}
+
+.check-label input {
+  width: auto;
+  margin-top: 5px;
+}
+
+#engagement-message {
+  display: none;
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 12px;
+  background: #eaf7ed;
+  color: #24613a;
+  line-height: 1.7;
+}
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
 footer {
-  background: var(--dark);
+  padding: 45px 8%;
+  background: var(--navy);
   color: white;
   text-align: center;
-  padding: 30px;
 }
-footer span { color: var(--yellow); }
-@media(max-width:700px) {
-  header { flex-direction: column; gap: 15px; }
-  nav a { margin: 0 7px; font-size: 13px; }
-  .hero { padding: 55px 7%; }
-  .hero-art { font-size: 75px; }
+
+footer .brand {
+  color: white;
+  justify-content: center;
+}
+
+footer p {
+  color: #c5d1df;
+  line-height: 1.7;
+}
+
+.footer-slogan {
+  color: var(--yellow);
+  font-weight: 800;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:900px) {
+  .hero { flex-direction: column; text-align: center; }
+  .hero-content { margin: auto; }
+  .hero-buttons { justify-content: center; }
+  .hero-visual { width: 280px; height: 280px; }
+  .cards, .method-line { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:650px) {
+  header { padding: 0 5%; }
+  .menu-button { display: block; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: white;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: var(--shadow);
+  }
+  nav.open { display: flex; }
+  .hero { padding: 65px 7%; }
+  section { padding: 65px 7%; }
+  .cards, .method-line { grid-template-columns: 1fr; }
+  .quiz-box, .engagement-box { padding: 23px; }
+  .quiz-actions { flex-direction: column; }
+  .floating { font-size: 12px; }
 }
 </style>
 </head>
@@ -164,9 +636,16 @@ footer span { color: var(--yellow); }
 <body>
 
 <header>
-  <div class="logo">NEX<span>ORA</span></div>
-  <nav>
+  <a class="brand" href="#accueil">
+    <img src="logo.webp" alt="Logo NEXORA">
+    <span>NEXORA</span>
+  </a>
+
+  <button class="menu-button" id="menu-button" aria-label="Ouvrir le menu">☰</button>
+
+  <nav id="navigation">
     <a href="#accueil">Accueil</a>
+    <a href="#apropos">À propos</a>
     <a href="#test">Test</a>
     <a href="#conseils">Conseils</a>
     <a href="#engagement">Engagement</a>
@@ -174,192 +653,462 @@ footer span { color: var(--yellow); }
 </header>
 
 <main>
+
+<!-- ACCUEIL -->
 <section class="hero" id="accueil">
   <div class="hero-content">
-    <span class="tag">💡 Campagne de sensibilisation</span>
+    <span class="eyebrow">CAMPAGNE DE SENSIBILISATION</span>
+
     <h1>Think First.<br><span>Prompt Second.</span></h1>
+
     <p>
-      L'intelligence artificielle est un outil puissant.
-      Mais savoir réfléchir, apprendre et décider par soi-même
-      reste essentiel.
+      L'intelligence artificielle peut t'aider à apprendre,
+      à comprendre et à créer. Mais elle ne doit pas remplacer
+      ta réflexion, ton autonomie et ton esprit critique.
     </p>
-    <a class="button" href="#test">Découvrir mon utilisation →</a>
+
+    <div class="hero-buttons">
+      <a href="#test" class="btn">Faire mon test →</a>
+      <a href="#apropos" class="btn btn-secondary">Découvrir la campagne</a>
+    </div>
   </div>
-  <div class="hero-art">🧠 🤖</div>
+
+  <div class="hero-visual">
+    <div class="big-icon">🧠</div>
+    <div class="floating float-one">💡 Réfléchis</div>
+    <div class="floating float-two">🤖 Utilise l'IA</div>
+  </div>
 </section>
 
-<section>
-  <div class="section-title">
-    <h2>L'IA doit t'assister, pas te remplacer</h2>
-    <p>Garde le contrôle de ton apprentissage.</p>
+<!-- A PROPOS -->
+<section class="about" id="apropos">
+  <div class="section-heading">
+    <span class="mini">À PROPOS DE NEXORA</span>
+    <h2>Pourquoi cette campagne ?</h2>
+    <p>Comprendre l'IA, garder son autonomie et apprendre à l'utiliser intelligemment.</p>
   </div>
+
+  <div class="about-intro">
+    <p>
+      L'intelligence artificielle occupe une place de plus en plus importante
+      dans les études. Elle facilite la recherche, explique des notions et
+      accompagne les étudiants dans leurs travaux.
+    </p>
+    <p>
+      Cependant, une utilisation systématique peut réduire les occasions
+      de réfléchir, de chercher et de résoudre les problèmes par soi-même.
+      NEXORA souhaite sensibiliser les étudiants à un usage équilibré,
+      responsable et réfléchi de l'IA.
+    </p>
+    <p><strong>L'objectif n'est pas d'interdire l'IA, mais d'apprendre à bien l'utiliser.</strong></p>
+  </div>
+
   <div class="cards">
     <article class="card">
-      <div class="emoji">🧠</div>
-      <h3>Réfléchis</h3>
-      <p>Essaie de comprendre le problème avant de demander une réponse à l'IA.</p>
+      <div class="card-icon">🎯</div>
+      <h3>Sensibiliser</h3>
+      <p>Prendre conscience des habitudes d'utilisation de l'intelligence artificielle.</p>
     </article>
+
     <article class="card">
-      <div class="emoji">🔎</div>
-      <h3>Vérifie</h3>
-      <p>Les réponses de l'IA peuvent contenir des erreurs. Vérifie les informations.</p>
+      <div class="card-icon">📚</div>
+      <h3>Éduquer</h3>
+      <p>Découvrir les bonnes pratiques pour apprendre avec l'IA sans dépendre d'elle.</p>
     </article>
+
     <article class="card">
-      <div class="emoji">🎯</div>
-      <h3>Décide</h3>
-      <p>Utilise ton esprit critique et construis tes propres idées.</p>
+      <div class="card-icon">🤝</div>
+      <h3>Encourager</h3>
+      <p>Adopter des habitudes qui préservent l'autonomie et l'esprit critique.</p>
     </article>
   </div>
 </section>
 
-<section class="yellow-section" id="test">
-  <div class="section-title">
-    <h2>📝 Test : quelle est ta relation avec l'IA ?</h2>
-    <p>Réponds aux trois questions pour découvrir tes habitudes.</p>
+<!-- METHODE -->
+<section class="method">
+  <div class="section-heading">
+    <span class="mini">NOTRE MESSAGE</span>
+    <h2>Trois réflexes essentiels</h2>
+    <p>Une utilisation responsable commence par des gestes simples.</p>
+  </div>
+
+  <div class="method-line">
+    <article class="method-item">
+      <strong>01 — RÉFLÉCHIR</strong>
+      <h3>Commence par toi</h3>
+      <p>Essaie de comprendre la question et de proposer tes propres idées.</p>
+    </article>
+    <article class="method-item">
+      <strong>02 — VÉRIFIER</strong>
+      <h3>Garde ton esprit critique</h3>
+      <p>Compare les réponses de l'IA avec des informations fiables.</p>
+    </article>
+    <article class="method-item">
+      <strong>03 — DÉCIDER</strong>
+      <h3>Reste maître de ton travail</h3>
+      <p>Utilise l'IA comme un assistant et assume tes propres décisions.</p>
+    </article>
+  </div>
+</section>
+
+<!-- TEST -->
+<section class="quiz-section" id="test">
+  <div class="section-heading">
+    <span class="mini">AUTO-ÉVALUATION</span>
+    <h2>Et toi, comment utilises-tu l'IA ?</h2>
+    <p>Réponds honnêtement aux cinq questions. Il n'y a pas de bonne ou de mauvaise réponse : le but est de réfléchir à tes habitudes.</p>
   </div>
 
   <div class="quiz-box">
-    <form id="quiz">
-      <div class="question">
-        <p>1. Quand tu as un exercice difficile, que fais-tu ?</p>
-        <label><input type="radio" name="q1" value="0" required> Je cherche d'abord par moi-même.</label>
-        <label><input type="radio" name="q1" value="1"> Je demande rapidement à l'IA.</label>
-        <label><input type="radio" name="q1" value="2"> Je copie directement sa réponse.</label>
-      </div>
+    <div class="progress-info">
+      <span id="question-number">Question 1 sur 5</span>
+      <span id="progress-percent">20 %</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
 
-      <div class="question">
-        <p>2. Vérifies-tu les réponses générées par l'IA ?</p>
-        <label><input type="radio" name="q2" value="0" required> Toujours ou presque.</label>
-        <label><input type="radio" name="q2" value="1"> Parfois.</label>
-        <label><input type="radio" name="q2" value="2"> Rarement.</label>
-      </div>
+    <form id="quiz-form">
+      <div id="question-container"></div>
 
-      <div class="question">
-        <p>3. Peux-tu réaliser une tâche sans assistance de l'IA ?</p>
-        <label><input type="radio" name="q3" value="0" required> Oui, sans problème.</label>
-        <label><input type="radio" name="q3" value="1"> Cela dépend de la tâche.</label>
-        <label><input type="radio" name="q3" value="2"> J'ai souvent besoin de l'IA.</label>
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-secondary" id="previous-button" disabled>← Précédent</button>
+        <button type="button" class="btn" id="next-button">Suivant →</button>
+        <button type="submit" class="btn" id="finish-button" style="display:none">Voir mon résultat</button>
       </div>
-
-      <button class="button" type="submit">Voir mon résultat</button>
     </form>
-    <div id="quiz-result" role="status"></div>
+  </div>
+
+  <!-- RESULTAT -->
+  <div id="quiz-result" aria-live="polite">
+    <span class="result-label">TON RÉSULTAT</span>
+    <h3 id="result-title"></h3>
+    <p id="result-description"></p>
+
+    <div class="recommendation">
+      <h4>💡 Tes conseils personnalisés</h4>
+      <ul id="result-advice"></ul>
+    </div>
+
+    <p><strong>La prochaine étape :</strong> découvre les conseils de la campagne et choisis un engagement concret.</p>
+    <a href="#conseils" class="btn">Découvrir mes conseils ↓</a>
   </div>
 </section>
 
-<section id="conseils">
-  <div class="section-title">
-    <h2>🌟 4 conseils pour garder ton autonomie</h2>
-    <p>Quelques habitudes simples à adopter au quotidien.</p>
+<!-- CONSEILS -->
+<section class="advice-section" id="conseils">
+  <div class="section-heading">
+    <span class="mini">PASSER À L'ACTION</span>
+    <h2>Comment garder ton autonomie ?</h2>
+    <p>Quelques habitudes simples pour profiter de l'IA sans lui laisser toute la place.</p>
   </div>
-  <div class="cards">
-    <article class="card">
-      <div class="emoji">⏳</div>
-      <h3>La règle des 20 minutes</h3>
-      <p>Essaie de résoudre le problème seul pendant 20 minutes avant de solliciter l'IA.</p>
+
+  <div class="advice-list">
+    <article class="advice-row">
+      <div class="number">01</div>
+      <div>
+        <h3>⏱️ La règle des 20 minutes</h3>
+        <p>Avant de demander de l'aide à l'IA, essaie de résoudre le problème seul pendant 20 minutes.</p>
+      </div>
     </article>
-    <article class="card">
-      <div class="emoji">📚</div>
-      <h3>Apprends, ne copie pas</h3>
-      <p>Demande des explications et des exemples plutôt qu'une réponse toute faite.</p>
+
+    <article class="advice-row">
+      <div class="number">02</div>
+      <div>
+        <h3>📚 Demande une explication, pas une copie</h3>
+        <p>Demande à l'IA de t'expliquer une notion, de te donner des exemples ou de te guider étape par étape.</p>
+      </div>
     </article>
-    <article class="card">
-      <div class="emoji">🛡️</div>
-      <h3>Protège tes données</h3>
-      <p>Évite de partager des informations personnelles ou confidentielles.</p>
+
+    <article class="advice-row">
+      <div class="number">03</div>
+      <div>
+        <h3>🔎 Vérifie les informations</h3>
+        <p>Ne considère pas chaque réponse comme une vérité. Compare les informations avec des sources fiables.</p>
+      </div>
     </article>
-    <article class="card">
-      <div class="emoji">✅</div>
-      <h3>Garde ton esprit critique</h3>
-      <p>Compare les réponses avec des sources fiables et vérifie les faits.</p>
+
+    <article class="advice-row">
+      <div class="number">04</div>
+      <div>
+        <h3>🛡️ Protège tes données</h3>
+        <p>Ne partage pas tes informations personnelles ou des documents confidentiels avec un outil d'IA.</p>
+      </div>
     </article>
+
+    <article class="advice-row">
+      <div class="number">05</div>
+      <div>
+        <h3>🧠 Garde ta propre réflexion</h3>
+        <p>Formule tes idées, construis ton raisonnement et utilise l'IA pour compléter ton apprentissage.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="challenge">
+    <h2>⏳ Le défi des 20 minutes</h2>
+    <p>La prochaine fois que tu rencontres un exercice difficile, essaie d'abord par toi-même. Ensuite, utilise l'IA pour t'aider à comprendre ce qui te bloque.</p>
+    <p><strong>Think First. Prompt Second.</strong></p>
+  </div>
+
+  <div style="text-align:center;margin-top:35px">
+    <a href="#engagement" class="btn">Je passe à l'engagement →</a>
   </div>
 </section>
 
-<section>
-  <div class="tip">
-    <h2>⏱️ Le défi des 20 minutes</h2>
-    <p>Avant de demander à l'IA, prends 20 minutes pour réfléchir,
-    chercher et essayer par toi-même.</p>
-    <p><strong>Utilise l'IA, ne la laisse pas te remplacer.</strong></p>
-  </div>
-</section>
-
-<section class="yellow-section" id="engagement">
-  <div class="section-title">
-    <h2>🤝 Mon engagement</h2>
-    <p>Je choisis d'utiliser l'intelligence artificielle de manière responsable.</p>
+<!-- ENGAGEMENT -->
+<section class="engagement-section" id="engagement">
+  <div class="section-heading">
+    <span class="mini">MON ENGAGEMENT</span>
+    <h2>Et maintenant, quelle habitude choisis-tu ?</h2>
+    <p>Après ton test et tes conseils, choisis une action que tu souhaites appliquer dans tes études.</p>
   </div>
 
-  <div class="pledge-box">
-    <form id="pledge">
-      <label for="firstName">Prénom (facultatif)</label>
-      <input id="firstName" type="text" placeholder="Ton prénom">
+  <div class="engagement-box">
+    <form id="engagement-form">
+      <label for="first-name">Ton prénom (facultatif)</label>
+      <input type="text" id="first-name" placeholder="Exemple : Amani">
 
-      <label for="habit">Mon engagement</label>
-      <select id="habit" required>
-        <option value="">Choisis ton engagement</option>
-        <option>Je réfléchis avant de demander à l'IA.</option>
-        <option>Je vérifie les réponses de l'IA.</option>
-        <option>Je protège mes données personnelles.</option>
-        <option>Je garde mon autonomie dans mes études.</option>
+      <label for="commitment">Je m'engage à :</label>
+      <select id="commitment" required>
+        <option value="">Choisis une habitude</option>
+        <option>Réfléchir par moi-même avant de demander à l'IA.</option>
+        <option>Essayer seul pendant 20 minutes.</option>
+        <option>Vérifier les réponses générées par l'IA.</option>
+        <option>Utiliser l'IA pour apprendre et non pour copier.</option>
+        <option>Protéger mes informations personnelles.</option>
       </select>
 
-      <label>
-        <input type="checkbox" id="agree" required>
-        Je m'engage à utiliser l'IA de manière responsable.
+      <label class="check-label">
+        <input type="checkbox" id="agreement" required>
+        Je souhaite adopter une utilisation plus responsable et autonome de l'IA.
       </label>
-      <br><br>
-      <button class="button" type="submit">Je m'engage !</button>
+
+      <button type="submit" class="btn">Je confirme mon engagement ✓</button>
+
+      <div id="engagement-message" aria-live="polite"></div>
+
+      <p class="note">
+        Ce formulaire est une démonstration locale : les informations ne sont
+        ni envoyées à un serveur ni enregistrées. Il sert à exprimer un engagement personnel.
+      </p>
     </form>
-    <div id="pledge-result" role="status"></div>
   </div>
 </section>
+
 </main>
 
 <footer>
-  <div class="logo">NEX<span>ORA</span></div>
-  <p>L'IA assiste, l'humain décide.</p>
+  <div class="brand">
+    <img src="logo.webp" alt="Logo NEXORA">
+    <span>NEXORA</span>
+  </div>
+  <p>Une campagne pour une utilisation responsable de l'intelligence artificielle.</p>
+  <p class="footer-slogan">L'IA assiste, l'humain décide.</p>
   <p>Think First. Prompt Second.</p>
 </footer>
 
 <script>
-document.getElementById("quiz").addEventListener("submit", function(e) {
-  e.preventDefault();
+// MENU MOBILE
+const menuButton = document.getElementById("menu-button");
+const navigation = document.getElementById("navigation");
 
-  const data = new FormData(this);
-  const score = Number(data.get("q1")) +
-                Number(data.get("q2")) +
-                Number(data.get("q3"));
+menuButton.addEventListener("click", () => {
+  navigation.classList.toggle("open");
+});
 
-  let message;
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("open");
+  });
+});
 
-  if (score <= 2) {
-    message = "🌟 Tu sembles garder une bonne autonomie ! Continue à réfléchir et à vérifier les réponses de l'IA.";
-  } else if (score <= 4) {
-    message = "💡 Tu utilises l'IA régulièrement. Pense à prendre le temps de réfléchir seul et de vérifier ses réponses.";
-  } else {
-    message = "🧠 C'est le bon moment pour reprendre certaines habitudes ! Essaie la règle des 20 minutes et entraîne ton esprit critique.";
+// QUESTIONS DU TEST
+const questions = [
+  {
+    title: "Quand tu rencontres un exercice difficile, que fais-tu ?",
+    options: [
+      { text: "J'essaie de le résoudre par moi-même.", score: 0 },
+      { text: "Je réfléchis un peu, puis je demande de l'aide à l'IA.", score: 1 },
+      { text: "Je demande directement la solution à l'IA.", score: 2 }
+    ]
+  },
+  {
+    title: "Comment utilises-tu les réponses données par l'IA ?",
+    options: [
+      { text: "Je les analyse et je les reformule avec mes propres mots.", score: 0 },
+      { text: "Je les utilise après quelques vérifications.", score: 1 },
+      { text: "Je les reprends souvent directement.", score: 2 }
+    ]
+  },
+  {
+    title: "Vérifies-tu les informations fournies par l'IA ?",
+    options: [
+      { text: "Oui, je compare avec des sources fiables.", score: 0 },
+      { text: "Parfois, selon le sujet.", score: 1 },
+      { text: "Rarement, je fais généralement confiance à la réponse.", score: 2 }
+    ]
+  },
+  {
+    title: "Comment te sens-tu lorsque tu dois travailler sans IA ?",
+    options: [
+      { text: "Je peux travailler de manière autonome.", score: 0 },
+      { text: "Cela dépend du travail demandé.", score: 1 },
+      { text: "Je rencontre souvent des difficultés.", score: 2 }
+    ]
+  },
+  {
+    title: "Quand tu utilises l'IA pour apprendre, que recherches-tu ?",
+    options: [
+      { text: "Des explications pour mieux comprendre.", score: 0 },
+      { text: "Des idées et de l'aide pour avancer.", score: 1 },
+      { text: "Principalement des réponses rapides et toutes prêtes.", score: 2 }
+    ]
+  }
+];
+
+let currentQuestion = 0;
+const answers = new Array(questions.length).fill(null);
+
+const questionContainer = document.getElementById("question-container");
+const previousButton = document.getElementById("previous-button");
+const nextButton = document.getElementById("next-button");
+const finishButton = document.getElementById("finish-button");
+
+function renderQuestion() {
+  const question = questions[currentQuestion];
+
+  document.getElementById("question-number").textContent =
+    `Question ${currentQuestion + 1} sur ${questions.length}`;
+
+  const percent = Math.round(((currentQuestion + 1) / questions.length) * 100);
+  document.getElementById("progress-percent").textContent = percent + " %";
+  document.getElementById("progress-bar").style.width = percent + "%";
+
+  questionContainer.innerHTML = `
+    <div class="question">
+      <h3>${currentQuestion + 1}. ${question.title}</h3>
+      ${question.options.map((option, index) => `
+        <label class="option">
+          <input type="radio" name="answer" value="${index}"
+            ${answers[currentQuestion] === index ? "checked" : ""}>
+          ${option.text}
+        </label>
+      `).join("")}
+    </div>
+  `;
+
+  previousButton.disabled = currentQuestion === 0;
+  nextButton.style.display = currentQuestion === questions.length - 1 ? "none" : "inline-block";
+  finishButton.style.display = currentQuestion === questions.length - 1 ? "inline-block" : "none";
+
+  questionContainer.querySelectorAll("input").forEach(input => {
+    input.addEventListener("change", event => {
+      answers[currentQuestion] = Number(event.target.value);
+    });
+  });
+}
+
+nextButton.addEventListener("click", () => {
+  if (answers[currentQuestion] === null) {
+    alert("Choisis une réponse avant de continuer.");
+    return;
+  }
+  currentQuestion++;
+  renderQuestion();
+});
+
+previousButton.addEventListener("click", () => {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+});
+
+// CALCUL DU RESULTAT ET CONSEILS PERSONNALISES
+document.getElementById("quiz-form").addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (answers[currentQuestion] === null) {
+    alert("Choisis une réponse avant de terminer le test.");
+    return;
   }
 
-  const result = document.getElementById("quiz-result");
-  result.textContent = message;
-  result.style.display = "block";
+  const score = answers.reduce((total, answer, index) => {
+    return total + questions[index].options[answer].score;
+  }, 0);
+
+  let title;
+  let description;
+  let advice;
+
+  if (score <= 3) {
+    title = "🌟 Ton autonomie semble bien préservée !";
+    description = "Tes réponses montrent que tu conserves une place importante pour ta réflexion personnelle. Continue à utiliser l'IA comme un outil complémentaire.";
+    advice = [
+      "Continue à essayer de résoudre les problèmes par toi-même.",
+      "Vérifie toujours les informations importantes.",
+      "Utilise l'IA pour approfondir tes connaissances.",
+      "Partage tes bonnes pratiques avec tes camarades."
+    ];
+  } else if (score <= 6) {
+    title = "💡 Ton utilisation peut être mieux équilibrée.";
+    description = "Tu utilises l'IA pour t'aider, mais certaines habitudes méritent ton attention. Tu peux renforcer progressivement ton autonomie.";
+    advice = [
+      "Prends quelques minutes pour réfléchir avant d'ouvrir un outil d'IA.",
+      "Demande des explications plutôt que des solutions toutes prêtes.",
+      "Vérifie les réponses avec des sources fiables.",
+      "Essaie la règle des 20 minutes."
+    ];
+  } else {
+    title = "🧠 Il est temps de reprendre davantage d'initiative.";
+    description = "Tes réponses indiquent que tu pourrais laisser plus de place à ta propre réflexion. Ce test n'est pas un diagnostic : c'est une occasion de réfléchir à tes habitudes et de les faire évoluer.";
+    advice = [
+      "Commence chaque exercice par une tentative personnelle.",
+      "Applique la règle des 20 minutes avant de demander de l'aide.",
+      "Utilise l'IA pour comprendre les étapes, pas seulement obtenir le résultat.",
+      "Entraîne-toi régulièrement à travailler sans assistance."
+    ];
+  }
+
+  document.getElementById("result-title").textContent = title;
+  document.getElementById("result-description").textContent = description;
+
+  const adviceList = document.getElementById("result-advice");
+  adviceList.innerHTML = "";
+  advice.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    adviceList.appendChild(li);
+  });
+
+  document.getElementById("quiz-result").style.display = "block";
+  document.getElementById("conseils").style.display = "block";
+  document.getElementById("engagement").style.display = "block";
+
+  document.getElementById("quiz-result").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 });
 
-document.getElementById("pledge").addEventListener("submit", function(e) {
-  e.preventDefault();
+// FORMULAIRE D'ENGAGEMENT
+document.getElementById("engagement-form").addEventListener("submit", event => {
+  event.preventDefault();
 
-  const name = document.getElementById("firstName").value.trim();
-  const habit = document.getElementById("habit").value;
+  const name = document.getElementById("first-name").value.trim();
+  const commitment = document.getElementById("commitment").value;
 
-  const result = document.getElementById("pledge-result");
-  result.textContent = "🎉 Merci " + (name || "") +
-    " ! Ton engagement : " + habit +
-    " (Cette démonstration ne transmet ni n'enregistre tes données.)";
-  result.style.display = "block";
-  this.reset();
+  const message = document.getElementById("engagement-message");
+  message.textContent =
+    `🎉 ${name ? "Merci " + name + " ! " : "Merci pour ton engagement ! "}` +
+    `Tu as choisi : ${commitment} L'IA assiste, l'humain décide.`;
+
+  message.style.display = "block";
 });
+
+// AFFICHAGE INITIAL
+renderQuestion();
 </script>
 
 </body>
